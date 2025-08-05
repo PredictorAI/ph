@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Binary Options Predictor | QuantumForecast</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6e48aa;
+            --secondary: #9d50bb;
+            --accent: #4776e6;
+            --dark: #121218;
+            --darker: #0a0a0e;
+            --light: #e0e0e8;
+            --success: #4caf50;
+            --danger: #f44336;
+            --warning: #ff9800;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            margin-right: 10px;
+            font-size: 28px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--accent);
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 60px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(110,72,170,0.1) 0%, rgba(0,0,0,0) 70%);
+            z-index: -1;
+            animation: pulse 8s infinite alternate;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(0.8); opacity: 0.5; }
+            100% { transform: scale(1.2); opacity: 0.8; }
+        }
+        
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            font-family: 'Orbitron', sans-serif;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .hero p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            box-shadow: 0 4px 15px rgba(110, 72, 170, 0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(110, 72, 170, 0.6);
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+        
+        .feature-card {
+            background: rgba(20, 20, 30, 0.6);
+            border-radius: 15px;
+            padding: 30px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .feature-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .feature-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+        
+        .feature-card p {
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+        
+        .scanner-section {
+            background: linear-gradient(135deg, var(--darker), var(--dark));
+            padding: 60px 0;
+            margin: 60px 0;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .scanner-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path fill="rgba(110,72,170,0.03)" d="M0,0 L100,0 L100,100 L0,100 Z" /></svg>');
+            background-size: cover;
+            z-index: 0;
+        }
+        
+        .scanner-content {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .scanner-text {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px;
+        }
+        
+        .scanner-text h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        .scanner-text p {
+            margin-bottom: 30px;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+        
+        .scanner-visual {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+            height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .scanner-window {
+            width: 250px;
+            height: 250px;
+            border: 3px solid var(--accent);
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(71, 118, 230, 0.3);
+            animation: scannerGlow 2s infinite alternate;
+        }
+        
+        @keyframes scannerGlow {
+            0% { box-shadow: 0 0 20px rgba(71, 118, 230, 0.3); }
+            100% { box-shadow: 0 0 40px rgba(71, 118, 230, 0.6); }
+        }
+        
+        .scanner-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            animation: scan 3s linear infinite;
+        }
+        
+        @keyframes scan {
+            0% { top: 0; opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+        
+        .asset-selector {
+            background: rgba(30, 30, 40, 0.6);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 60px 0;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .asset-selector h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 32px;
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        .asset-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .asset-tab {
+            padding: 10px 20px;
+            margin: 0 10px;
+            cursor: pointer;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .asset-tab.active {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: white;
+            border-color: var(--accent);
+        }
+        
+        .asset-tab:not(.active):hover {
+            border-color: rgba(255,255,255,0.2);
+        }
+        
+        .asset-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+        }
+        
+        .asset-card {
+            background: rgba(40, 40, 50, 0.6);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+        
+        .asset-card:hover {
+            transform: translateY(-5px);
+            background: rgba(50, 50, 60, 0.8);
+            border-color: var(--accent);
+        }
+        
+        .asset-card.selected {
+            background: rgba(110, 72, 170, 0.2);
+            border-color: var(--primary);
+        }
+        
+        .asset-icon {
+            width: 40px;
+            height: 40px;
+            margin: 0 auto 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+        }
+        
+        .asset-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .asset-price {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        
+        .prediction-results {
+            background: linear-gradient(135deg, var(--dark), var(--darker));
+            border-radius: 20px;
+            padding: 40px;
+            margin: 60px 0;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .prediction-results::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path fill="rgba(71,118,230,0.03)" d="M0,0 L100,0 L100,100 L0,100 Z" /></svg>');
+            background-size: cover;
+            z-index: 0;
+        }
+        
+        .prediction-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .prediction-header h2 {
+            font-size: 32px;
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        .prediction-time {
+            background: rgba(255,255,255,0.1);
+            padding: 8px 15px;
+            border-radius: 30px;
+            font-size: 14px;
+        }
+        
+        .prediction-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .prediction-card {
+            background: rgba(30, 30, 40, 0.8);
+            border-radius: 15px;
+            padding: 25px;
+            transition: transform 0.3s;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .prediction-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .prediction-direction {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .direction-up {
+            color: var(--success);
+        }
+        
+        .direction-down {
+            color: var(--danger);
+        }
+        
+        .direction-icon {
+            font-size: 24px;
+            margin-right: 10px;
+        }
+        
+        .prediction-confidence {
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 3px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+        
+        .confidence-bar {
+            height: 100%;
+            border-radius: 3px;
+        }
+        
+        .confidence-up {
+            background: linear-gradient(90deg, var(--success), #8bc34a);
+        }
+        
+        .confidence-down {
+            background: linear-gradient(90deg, var(--danger), #ff5252);
+        }
+        
+        .prediction-stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        
+        .prediction-actions {
+            margin-top: 20px;
+            display: flex;
+        }
+        
+        .prediction-button {
+            flex: 1;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .prediction-button.up {
+            background: rgba(76, 175, 80, 0.2);
+            color: var(--success);
+            margin-right: 10px;
+            border: 1px solid rgba(76, 175, 80, 0.3);
+        }
+        
+        .prediction-button.up:hover {
+            background: rgba(76, 175, 80, 0.3);
+        }
+        
+        .prediction-button.down {
+            background: rgba(244, 67, 54, 0.2);
+            color: var(--danger);
+            border: 1px solid rgba(244, 67, 54, 0.3);
+        }
+        
+        .prediction-button.down:hover {
+            background: rgba(244, 67, 54, 0.3);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 60px;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .footer-links a {
+            color: var(--light);
+            text-decoration: none;
+            margin: 0 15px;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+        
+        .footer-links a:hover {
+            opacity: 1;
+        }
+        
+        .copyright {
+            opacity: 0.6;
+            font-size: 14px;
+        }
+        
+        /* Модальное окно камеры */
+        .camera-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            z-index: 1000;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .camera-container {
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+        }
+        
+        #camera-view {
+            width: 100%;
+            border-radius: 15px;
+            border: 3px solid var(--accent);
+            box-shadow: 0 0 30px rgba(71, 118, 230, 0.5);
+        }
+        
+        .scan-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80%;
+            height: 60%;
+            border: 2px dashed var(--accent);
+            border-radius: 10px;
+            pointer-events: none;
+        }
+        
+        .camera-controls {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        .camera-button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .camera-button:hover {
+            transform: scale(1.1);
+        }
+        
+        .close-camera {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: white;
+            font-size: 30px;
+            cursor: pointer;
+        }
+        
+        .processing-message {
+            display: none;
+            color: white;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 18px;
+        }
+        
+        .processing-spinner {
+            border: 5px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top: 5px solid var(--accent);
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Мобильная адаптивность */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            nav ul {
+                display: none;
+            }
+            
+            .scanner-content {
+                flex-direction: column;
+            }
+            
+            .scanner-text, .scanner-visual {
+                min-width: 100%;
+            }
+            
+            .asset-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .asset-tab {
+                margin: 5px 0;
+                width: 100%;
+                text-align: center;
+            }
+            
+            .prediction-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .prediction-time {
+                margin-top: 10px;
+            }
+        }
+        
+        /* Анимации */
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .slide-up {
+            animation: slideUp 0.8s ease-out;
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        /* Новые стили для уведомлений */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(30, 30, 40, 0.9);
+            border-left: 4px solid var(--accent);
+            padding: 15px 20px;
+            border-radius: 5px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transform: translateX(120%);
+            transition: transform 0.3s ease-out;
+            z-index: 1001;
+            max-width: 300px;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .notification.success {
+            border-left-color: var(--success);
+        }
+        
+        .notification.error {
+            border-left-color: var(--danger);
+        }
+        
+        .notification h4 {
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+        
+        .notification p {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <span class="logo-icon">📊</span>
+                QuantumForecast
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#scanner">AI Scanner</a></li>
+                    <li><a href="#assets">Assets</a></li>
+                    <li><a href="#predictions">Predictions</a></li>
+                </ul>
+            </nav>
+        </header>
+        
+        <section class="hero">
+            <h1 class="fade-in">AI-Powered Binary Options Predictor</h1>
+            <p class="fade-in">Revolutionize your trading with our advanced AI technology that scans price charts through your phone camera and delivers accurate predictions for cryptocurrencies, stocks, and forex pairs.</p>
+            <button id="openCamera" class="cta-button slide-up">Try Live Scanner Now</button>
+        </section>
+        
+        <section id="features" class="features">
+            <div class="feature-card slide-up">
+                <div class="feature-icon">📸</div>
+                <h3>Camera Chart Scanning</h3>
+                <p>Simply point your phone camera at any price chart and our AI will analyze the patterns in real-time to generate predictions.</p>
+            </div>
+            
+            <div class="feature-card slide-up" style="animation-delay: 0.2s">
+                <div class="feature-icon">🧠</div>
+                <h3>Deep Learning AI</h3>
+                <p>Our neural network has been trained on millions of historical patterns to identify high-probability trading opportunities.</p>
+            </div>
+            
+            <div class="feature-card slide-up" style="animation-delay: 0.4s">
+                <div class="feature-icon">💹</div>
+                <h3>Multi-Asset Coverage</h3>
+                <p>Trade with confidence across 100+ cryptocurrencies, stocks, and forex pairs with tailored predictions for each asset.</p>
+            </div>
+        </section>
+        
+        <section id="scanner" class="scanner-section">
+            <div class="scanner-content">
+                <div class="scanner-text">
+                    <h2 class="fade-in">AI Chart Scanner</h2>
+                    <p class="fade-in">Our revolutionary camera scanning technology allows you to analyze any price chart instantly. Whether it's on your computer screen, another phone, or even a printed chart - just scan and get predictions.</p>
+                    <p class="fade-in">The AI detects candlestick patterns, trend lines, support/resistance levels, and combines this with real-time market data to generate accurate forecasts.</p>
+                    <button id="openCamera2" class="cta-button slide-up">Activate Camera Scanner</button>
+                </div>
+                <div class="scanner-visual">
+                    <div class="scanner-window">
+                        <div class="scanner-line"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="assets" class="asset-selector">
+            <h2 class="fade-in">Select Your Assets</h2>
+            <div class="asset-tabs">
+                <div class="asset-tab active" data-category="crypto">Cryptocurrencies</div>
+                <div class="asset-tab" data-category="stocks">Stocks</div>
+                <div class="asset-tab" data-category="forex">Forex</div>
+                <div class="asset-tab" data-category="commodities">Commodities</div>
+            </div>
+            
+            <div class="asset-grid" id="assetGrid">
+                <!-- Assets will be loaded here by JavaScript -->
+            </div>
+        </section>
+        
+        <section id="predictions" class="prediction-results">
+            <div class="prediction-header">
+                <h2 class="fade-in">AI Predictions</h2>
+                <div class="prediction-time">Updated: <span id="updateTime">Just now</span></div>
+            </div>
+            
+            <div class="prediction-cards" id="predictionCards">
+                <!-- Predictions will be loaded here by JavaScript -->
+            </div>
+        </section>
+        
+        <footer>
+            <div class="logo">QuantumForecast</div>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Disclaimer</a>
+                <a href="#">Contact Us</a>
+                <a href="#">API</a>
+            </div>
+            <div class="copyright">
+                © 2023 QuantumForecast AI. All rights reserved. Trading binary options involves risk and may not be suitable for all investors.
+            </div>
+        </footer>
+    </div>
+    
+    <!-- Модальное окно камеры -->
+    <div id="cameraModal" class="camera-modal">
+        <span class="close-camera">&times;</span>
+        <div class="camera-container">
+            <video id="cameraView" autoplay playsinline></video>
+            <div class="scan-overlay"></div>
+        </div>
+        <div class="processing-message" id="processingMessage">
+            <div class="processing-spinner"></div>
+            <p>Analyzing chart pattern...</p>
+        </div>
+        <div class="camera-controls">
+            <button id="captureButton" class="camera-button">📷</button>
+            <button id="switchCamera" class="camera-button">🔄</button>
+        </div>
+    </div>
+    
+    <!-- Уведомление -->
+    <div id="notification" class="notification">
+        <h4 id="notificationTitle">Notification</h4>
+        <p id="notificationMessage">This is a notification message.</p>
+    </div>
+    
+    <script>
+        // Данные для активов
+        const assets = {
+            crypto: [
+                { symbol: "BTC/USD", name: "Bitcoin", price: "$" + (Math.random() * 10000 + 30000).toFixed(2), icon: "₿" },
+                { symbol: "ETH/USD", name: "Ethereum", price: "$" + (Math.random() * 1000 + 1000).toFixed(2), icon: "Ξ" },
+                { symbol: "BNB/USD", name: "Binance Coin", price: "$" + (Math.random() * 100 + 200).toFixed(2), icon: "🅱️" },
+                { symbol: "XRP/USD", name: "Ripple", price: "$" + (Math.random() * 1 + 0.5).toFixed(4), icon: "✕" },
+                { symbol: "SOL/USD", name: "Solana", price: "$" + (Math.random() * 50 + 50).toFixed(2), icon: "🔆" },
+                { symbol: "ADA/USD", name: "Cardano", price: "$" + (Math.random() * 1 + 0.3).toFixed(3), icon: "🅰️" }
+            ],
+            stocks: [
+                { symbol: "AAPL", name: "Apple Inc.", price: "$" + (Math.random() * 50 + 150).toFixed(2), icon: "🍎" },
+                { symbol: "TSLA", name: "Tesla Inc.", price: "$" + (Math.random() * 100 + 200).toFixed(2), icon: "🚗" },
+                { symbol: "AMZN", name: "Amazon.com", price: "$" + (Math.random() * 50 + 100).toFixed(2), icon: "📦" },
+                { symbol: "GOOGL", name: "Alphabet Inc.", price: "$" + (Math.random() * 50 + 120).toFixed(2), icon: "🔍" },
+                { symbol: "MSFT", name: "Microsoft", price: "$" + (Math.random() * 50 + 250).toFixed(2), icon: "🪟" },
+                { symbol: "META", name: "Meta Platforms", price: "$" + (Math.random() * 50 + 200).toFixed(2), icon: "👍" }
+            ],
+            forex: [
+                { symbol: "EUR/USD", name: "Euro/Dollar", price: (Math.random() * 0.1 + 1.05).toFixed(4), icon: "€" },
+                { symbol: "GBP/USD", name: "Pound/Dollar", price: (Math.random() * 0.1 + 1.2).toFixed(4), icon: "£" },
+                { symbol: "USD/JPY", name: "Dollar/Yen", price: (Math.random() * 10 + 130).toFixed(2), icon: "¥" },
+                { symbol: "AUD/USD", name: "Aussie/Dollar", price: (Math.random() * 0.1 + 0.65).toFixed(4), icon: "🇦🇺" },
+                { symbol: "USD/CAD", name: "Dollar/CAD", price: (Math.random() * 0.1 + 1.3).toFixed(4), icon: "🇨🇦" },
+                { symbol: "USD/CHF", name: "Dollar/Franc", price: (Math.random() * 0.1 + 0.9).toFixed(4), icon: "🇨🇭" }
+            ],
+            commodities: [
+                { symbol: "GOLD", name: "Gold", price: "$" + (Math.random() * 100 + 1800).toFixed(2), icon: "🥇" },
+                { symbol: "SILVER", name: "Silver", price: "$" + (Math.random() * 5 + 20).toFixed(2), icon: "🥈" },
+                { symbol: "OIL", name: "Crude Oil", price: "$" + (Math.random() * 20 + 70).toFixed(2), icon: "🛢️" },
+                { symbol: "NGAS", name: "Natural Gas", price: "$" + (Math.random() * 2 + 3).toFixed(3), icon: "🔥" },
+                { symbol: "COPPER", name: "Copper", price: "$" + (Math.random() * 0.5 + 3.5).toFixed(3), icon: "🧵" },
+                { symbol: "PLAT", name: "Platinum", price: "$" + (Math.random() * 100 + 900).toFixed(2), icon: "🔶" }
+            ]
+        };
+
+        // Текущие предсказания
+        let currentPredictions = [];
+        
+        // Инициализация при загрузке
+        document.addEventListener('DOMContentLoaded', function() {
+            // Загрузка активов
+            loadAssets('crypto');
+            
+            // Генерация начальных предсказаний
+            generatePredictions();
+            
+            // Настройка табов активов
+            setupAssetTabs();
+            
+            // Настройка камеры
+            setupCamera();
+            
+            // Настройка анимаций при скролле
+            setupScrollAnimations();
+        });
+        
+        // Загрузка активов по категории
+        function loadAssets(category) {
+            const assetGrid = document.getElementById('assetGrid');
+            assetGrid.innerHTML = '';
+            
+            assets[category].forEach(asset => {
+                const assetCard = document.createElement('div');
+                assetCard.className = 'asset-card';
+                assetCard.innerHTML = `
+                    <div class="asset-icon">${asset.icon}</div>
+                    <div class="asset-name">${asset.symbol}</div>
+                    <div class="asset-price">${asset.price}</div>
+                `;
+                
+                assetCard.addEventListener('click', () => {
+                    document.querySelectorAll('.asset-card').forEach(card => {
+                        card.classList.remove('selected');
+                    });
+                    assetCard.classList.add('selected');
+                    
+                    // Показываем уведомление
+                    showNotification('Asset Selected', `${asset.name} (${asset.symbol}) selected for analysis`);
+                });
+                
+                assetGrid.appendChild(assetCard);
+            });
+        }
+        
+        // Настройка табов активов
+        function setupAssetTabs() {
+            const tabs = document.querySelectorAll('.asset-tab');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    loadAssets(tab.dataset.category);
+                });
+            });
+        }
+        
+        // Генерация случайных предсказаний
+        function generatePredictions() {
+            const predictionCards = document.getElementById('predictionCards');
+            predictionCards.innerHTML = '';
+            
+            currentPredictions = [];
+            
+            // Создаем 3-6 случайных предсказаний
+            const predictionCount = Math.floor(Math.random() * 4) + 3;
+            
+            for (let i = 0; i < predictionCount; i++) {
+                // Случайный актив из всех категорий
+                const categories = Object.keys(assets);
+                const randomCategory = categories[Math.floor(Math.random() * categories.length)];
+                const randomAsset = assets[randomCategory][Math.floor(Math.random() * assets[randomCategory].length)];
+                
+                // Случайное направление и уверенность
+                const isUp = Math.random() > 0.5;
+                const confidence = Math.floor(Math.random() * 30) + 60; // 60-90%
+                
+                // Время истечения (5-60 минут)
+                const expiryMinutes = Math.floor(Math.random() * 55) + 5;
+                const expiryTime = new Date();
+                expiryTime.setMinutes(expiryTime.getMinutes() + expiryMinutes);
+                const expiryString = expiryTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                
+                // Таймфрейм
+                const timeframes = ['1min', '5min', '15min', '1hour', '4hour'];
+                const timeframe = timeframes[Math.floor(Math.random() * timeframes.length)];
+                
+                // Сохраняем предсказание
+                const prediction = {
+                    asset: randomAsset,
+                    direction: isUp ? 'up' : 'down',
+                    confidence: confidence,
+                    expiry: expiryString,
+                    timeframe: timeframe
+                };
+                
+                currentPredictions.push(prediction);
+                
+                // Создаем карточку предсказания
+                const predictionCard = document.createElement('div');
+                predictionCard.className = 'prediction-card slide-up';
+                predictionCard.style.animationDelay = `${i * 0.1}s`;
+                predictionCard.innerHTML = `
+                    <div class="prediction-direction ${isUp ? 'direction-up' : 'direction-down'}">
+                        <div class="direction-icon">${isUp ? '↑' : '↓'}</div>
+                        <strong>${isUp ? 'UP' : 'DOWN'} Trend Predicted</strong>
+                    </div>
+                    <div class="asset-name">${randomAsset.symbol} - ${timeframe}</div>
+                    <div class="prediction-confidence">
+                        <div class="confidence-bar ${isUp ? 'confidence-up' : 'confidence-down'}" style="width: ${confidence}%"></div>
+                    </div>
+                    <div class="prediction-stats">
+                        <span>Confidence: ${confidence}%</span>
+                        <span>Expires: ${expiryString}</span>
+                    </div>
+                    <div class="prediction-actions">
+                        <div class="prediction-button up">BUY UP</div>
+                        <div class="prediction-button down">BUY DOWN</div>
+                    </div>
+                `;
+                
+                predictionCards.appendChild(predictionCard);
+            }
+            
+            // Обновляем время
+            document.getElementById('updateTime').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            
+            // Добавляем обработчики для кнопок BUY
+            document.querySelectorAll('.prediction-button.up').forEach(button => {
+                button.addEventListener('click', function() {
+                    const card = this.closest('.prediction-card');
+                    const asset = card.querySelector('.asset-name').textContent.split(' - ')[0];
+                    showNotification('Trade Executed', `BUY UP order placed for ${asset}`);
+                });
+            });
+            
+            document.querySelectorAll('.prediction-button.down').forEach(button => {
+                button.addEventListener('click', function() {
+                    const card = this.closest('.prediction-card');
+                    const asset = card.querySelector('.asset-name').textContent.split(' - ')[0];
+                    showNotification('Trade Executed', `BUY DOWN order placed for ${asset}`);
+                });
+            });
+        }
+        
+        // Настройка камеры
+        function setupCamera() {
+            const cameraModal = document.getElementById('cameraModal');
+            const openCameraBtns = document.querySelectorAll('#openCamera, #openCamera2');
+            const closeCameraBtn = document.querySelector('.close-camera');
+            const cameraView = document.getElementById('cameraView');
+            const captureButton = document.getElementById('captureButton');
+            const switchCameraBtn = document.getElementById('switchCamera');
+            const processingMessage = document.getElementById('processingMessage');
+            
+            let stream = null;
+            let currentFacingMode = 'environment'; // задняя камера по умолчанию
+            
+            // Открытие камеры
+            openCameraBtns.forEach(btn => {
+                btn.addEventListener('click', async () => {
+                    cameraModal.style.display = 'flex';
+                    try {
+                        stream = await navigator.mediaDevices.getUserMedia({
+                            video: { 
+                                facingMode: currentFacingMode,
+                                width: { ideal: 1280 },
+                                height: { ideal: 720 }
+                            },
+                            audio: false
+                        });
+                        cameraView.srcObject = stream;
+                    } catch (err) {
+                        console.error("Camera error: ", err);
+                        showNotification('Camera Error', "Could not access the camera. Please make sure you've granted camera permissions.", 'error');
+                        cameraModal.style.display = 'none';
+                    }
+                });
+            });
+            
+            // Закрытие камеры
+            closeCameraBtn.addEventListener('click', () => {
+                stopCamera();
+                cameraModal.style.display = 'none';
+            });
+            
+            // Смена камеры (передняя/задняя)
+            switchCameraBtn.addEventListener('click', async () => {
+                currentFacingMode = currentFacingMode === 'user' ? 'environment' : 'user';
+                stopCamera();
+                try {
+                    stream = await navigator.mediaDevices.getUserMedia({
+                        video: { 
+                            facingMode: currentFacingMode,
+                            width: { ideal: 1280 },
+                            height: { ideal: 720 }
+                        },
+                        audio: false
+                    });
+                    cameraView.srcObject = stream;
+                } catch (err) {
+                    console.error("Camera switch error: ", err);
+                    showNotification('Camera Error', "Could not switch camera.", 'error');
+                }
+            });
+            
+            // Захват изображения для анализа
+            captureButton.addEventListener('click', () => {
+                // Показать сообщение о обработке
+                processingMessage.style.display = 'block';
+                
+                // Создаем canvas для захвата кадра
+                const canvas = document.createElement('canvas');
+                const context = canvas.getContext('2d');
+                
+                // Устанавливаем размеры как у видео
+                canvas.width = cameraView.videoWidth;
+                canvas.height = cameraView.videoHeight;
+                
+                // Рисуем текущий кадр видео на canvas
+                context.drawImage(cameraView, 0, 0, canvas.width, canvas.height);
+                
+                // Здесь бы отправить изображение на сервер для анализа
+                // Для демонстрации просто имитируем обработку
+                setTimeout(() => {
+                    // Имитация успешного анализа
+                    processingMessage.style.display = 'none';
+                    
+                    // Генерируем случайное предсказание для сканированного графика
+                    const isUp = Math.random() > 0.5;
+                    const confidence = Math.floor(Math.random() * 30) + 60; // 60-90%
+                    const expiryMinutes = Math.floor(Math.random() * 55) + 5;
+                    const expiryTime = new Date();
+                    expiryTime.setMinutes(expiryTime.getMinutes() + expiryMinutes);
+                    const expiryString = expiryTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                    
+                    // Показываем уведомление с результатом
+                    showNotification(
+                        'Analysis Complete', 
+                        `Detected ${isUp ? 'UP' : 'DOWN'} trend with ${confidence}% confidence. Expires at ${expiryString}`,
+                        'success'
+                    );
+                    
+                    // Добавляем новое предсказание
+                    addNewPrediction(isUp, confidence, expiryString);
+                    
+                    // Закрываем камеру
+                    stopCamera();
+                    cameraModal.style.display = 'none';
+                }, 3000);
+            });
+            
+            // Функция остановки камеры
+            function stopCamera() {
+                if (stream) {
+                    stream.getTracks().forEach(track => track.stop());
+                    cameraView.srcObject = null;
+                }
+            }
+            
+            // Закрытие при клике вне области камеры
+            cameraModal.addEventListener('click', (e) => {
+                if (e.target === cameraModal) {
+                    stopCamera();
+                    cameraModal.style.display = 'none';
+                }
+            });
+        }
+        
+        // Добавление нового предсказания после сканирования
+        function addNewPrediction(isUp, confidence, expiry) {
+            // Выбираем случайный актив
+            const categories = Object.keys(assets);
+            const randomCategory = categories[Math.floor(Math.random() * categories.length)];
+            const randomAsset = assets[randomCategory][Math.floor(Math.random() * assets[randomCategory].length)];
+            
+            // Таймфрейм
+            const timeframes = ['1min', '5min', '15min', '1hour', '4hour'];
+            const timeframe = timeframes[Math.floor(Math.random() * timeframes.length)];
+            
+            // Добавляем предсказание в начало массива
+            currentPredictions.unshift({
+                asset: randomAsset,
+                direction: isUp ? 'up' : 'down',
+                confidence: confidence,
+                expiry: expiry,
+                timeframe: timeframe
+            });
+            
+            // Если предсказаний больше 6, удаляем последнее
+            if (currentPredictions.length > 6) {
+                currentPredictions.pop();
+            }
+            
+            // Перегенерируем все предсказания
+            generatePredictions();
+        }
+        
+        // Показ уведомления
+        function showNotification(title, message, type = 'info') {
+            const notification = document.getElementById('notification');
+            const notificationTitle = document.getElementById('notificationTitle');
+            const notificationMessage = document.getElementById('notificationMessage');
+            
+            notification.className = 'notification';
+            notification.classList.add(type === 'error' ? 'error' : type === 'success' ? 'success' : '');
+            
+            notificationTitle.textContent = title;
+            notificationMessage.textContent = message;
+            
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 5000);
+        }
+        
+        // Настройка анимаций при скролле
+        function setupScrollAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            document.querySelectorAll('.slide-up').forEach(el => {
+                observer.observe(el);
+            });
+        }
+    </script>
+</body>
+</html>
